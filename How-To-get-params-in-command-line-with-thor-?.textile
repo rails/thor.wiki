@@ -12,7 +12,7 @@ class Example < Thor
     
     if options[:force]
       if yes?("WARN: Are u sure ?",:yellow)
-        delete_sql = "DELETE FROM examples"
+        delete_sql = "truncate examples"
         say "delete all datas from examples ... ", :red 
         ActiveRecord::Base.connection.execute(delete_sql)
       else
