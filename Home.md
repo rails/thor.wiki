@@ -47,3 +47,8 @@ That gets converted to:
 2. Map additional non-valid identifiers to specific methods.  In this case, convert -L to :list
 3. Describe the method immediately below.  The first parameter is the usage information, and the second parameter is the description.  
 4. Provide any additional options that will be available the instance method options.  
+
+## Further Reading
+
+Thor offers many scripting possibilities beyond these examples.  Be sure to read
+through the [documentation](http://rdoc.info/rdoc/wycats/thor/blob/f939a3e8a854616784cac1dcff04ef4f3ee5f7ff/Thor.html) and [specs](http://github.com/wycats/thor/tree/master/spec/) to get a better understanding of the options available. 
