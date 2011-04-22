@@ -1,3 +1,22 @@
+## Guided Tour
+
+* [[Getting Started]] -
+    Introduction to Thor conventions.  Includes a simple example with explanations of tasks, parameters, and options.
+* [[Method Options]] -
+    Explains what you can do when defining options for Thor tasks.
+* [[Invocations]] -
+    Shows how you can have Thor tasks depend on other Thor tasks without accidentally invoking the same task more than once using Thor's invocation-dependency features.
+* [Groups](Groups---Invoking-Multiple-Tasks) -
+    Thor::Groups are an easy way to run multiple tasks as a sequence.
+* [[Actions]] -
+    Thor::Actions are helpers for your Thor tasks that make typical actions, like file system interaction or command line user dialogue, easier.
+* [[Namespaces]] -
+    You can define your Thor classes under Namespaces.
+* [[Making An Executable]] - 
+    Run your Thor task directly, without the `thor` command.
+* [[Generators]] -
+    An example using Thor to define custom generators (ala Rails 3 generators).
+
 ## Basic Usage
 
 Map options to a class.  Simply create a class with the appropriate annotations
