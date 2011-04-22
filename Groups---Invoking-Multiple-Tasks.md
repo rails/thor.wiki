@@ -1,9 +1,8 @@
-Thor has a special class called Thor::Group.  The main difference to Thor class
-is that it invokes all tasks at once.  The example above could be rewritten in
-Thor::Group as this:
+Thor has a special class called Thor::Group.  All of the tasks defined in a Thor::Group are invoked together as a sequence, in the order that were defined.  The example from [[Invocations]] could be rewritten using
+Thor::Group as:
 
     class Counter < Thor::Group
-      desc "Prints 1, 2, 3"
+      desc "Prints 1 2 3"
       
       def one
         puts 1
@@ -21,13 +20,11 @@ Thor::Group as this:
 When invoked:
 
     thor counter
+    # prints "1 2 3"
 
-It prints "1 2 3" as well.  Notice you should describe (using the method <tt>desc</tt>)
-only the class and not each task anymore.  Thor::Group is a great tool to create
-generators, since you can define several steps which are invoked in the order they
-are defined (Thor::Group is the tool use in generators in Rails 3.0). 
+Note: when using Thor::Group, the description you provide (using the method <tt>desc</tt>) is for the entire class, as opposed to providing a description for each task.  
 
-Besides, Thor::Group can parse arguments and options as Thor tasks: 
+Also, Thor::Group can parse arguments and options as Thor tasks: 
 
     class Counter < Thor::Group
       # number will be available as attr_accessor
@@ -59,3 +56,4 @@ You can also give options to Thor::Group, but instead of using <tt>method_option
 and <tt>method_options</tt>, you should use <tt>class_option</tt> and <tt>class_options</tt>.
 Both argument and class_options methods are available to Thor class as well.
 
+Thor::Group is a great tool to create generators, since you can define several steps which are invoked in the order they are defined (Thor::Group is the tool used for generators in Rails 3.0). 
