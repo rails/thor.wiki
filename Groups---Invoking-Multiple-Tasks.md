@@ -1,4 +1,4 @@
-Thor has a special class called Thor::Group.  All of the tasks defined in a Thor::Group are invoked together as a sequence, in the order that were defined.  The example from [[Invocations]] could be rewritten using
+Thor has a special class called Thor::Group.  All of the tasks defined in a Thor::Group are invoked together as a sequence, in the order that they were defined.  The example from [[Invocations]] could be rewritten using
 Thor::Group as:
 
     class Counter < Thor::Group
