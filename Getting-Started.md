@@ -1,4 +1,4 @@
-There are a few things that you need to know about thor, to get started. For example, it uses a file name convention to load tasks, and you typically call your scripts via the `thor` command line, though this is not the only option.
+There are a few things that you need to know about thor to get started. For example, it uses a file name convention to load tasks, and you typically call your scripts via the `thor` command line, though this is not the only option.
 
 ## File Names
 
