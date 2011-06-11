@@ -69,7 +69,7 @@ If you run the script without a file supplied, you'll see a message saying you n
 
 ## Options For A Task
 
-Thor also let's your provide named options for a task. There are several methods of doing this, and more detail can be found on the [[method options]] wiki page. 
+Thor also lets you provide named options for a task. There are several methods of doing this, and more detail can be found on the [[method options]] wiki page. 
 
 Put the following into your test.thor file:
 
