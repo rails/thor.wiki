@@ -9,7 +9,7 @@ class App < Thor
 end
 ```
 
-Some actions like copy file requires that a class method called `source_root` is defined in your class. This is the directory where your templates should be placed. Be sure to check the documentation on [Thor::Actions](http://rdoc.info/github/wycats/thor/master/Thor/Actions). For instance:
+Some actions like copy file requires that a class method called `source_root` is defined in your class. This is the directory where your templates should be placed. Be sure to check the documentation on [Thor::Actions](http://rdoc.info/github/wycats/thor/master/Thor/Actions) and [Thor::Shell::Basic](http://rdoc.info/github/wycats/thor/master/Thor/Shell/Basic). For instance:
 
 ``` ruby
 class App < Thor
