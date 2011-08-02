@@ -1,5 +1,7 @@
 ## Guided Tour
 
+On this page, you will find basic instructions on how to get started. Further information is available in the following subpages.
+
 * [[Getting Started]] -
     Introduction to Thor conventions.  Includes a simple example with explanations of tasks, parameters, and options.
 * [[Method Options]] -
@@ -24,33 +26,39 @@ and have options automatically map to functions and parameters.
 
 Example:
 
-    class App < Thor                                                 # [1]
-      map "-L" => :list                                              # [2]
-      
-      desc "install APP_NAME", "install one of the available apps"   # [3]
-      method_options :force => :boolean, :alias => :string           # [4]
-      def install(name)
-        user_alias = options[:alias]
-        if options.force?
-          # do something
-        end
-        # other code
-      end
-      
-      desc "list [SEARCH]", "list all of the available apps, limited by SEARCH"
-      def list(search="")
-        # list everything
-      end
+``` ruby
+class App < Thor                                                 # [1]
+  map "-L" => :list                                              # [2]
+  
+  desc "install APP_NAME", "install one of the available apps"   # [3]
+  method_options :force => :boolean, :alias => :string           # [4]
+  def install(name)
+    user_alias = options[:alias]
+    if options.force?
+      # do something
     end
+    # other code
+  end
+  
+  desc "list [SEARCH]", "list all of the available apps, limited by SEARCH"
+  def list(search="")
+    # list everything
+  end
+end
+```
 
 Thor automatically maps commands as such: 
 
-    thor app:install myname --force
+``` bash
+thor app:install myname --force
+```
 
 That gets converted to:
 
-    App.new.install("myname")
-    # with {'force' => true} as options hash
+``` ruby
+App.new.install("myname")
+# with {'force' => true} as options hash
+```
 
 1. Inherit from Thor to turn a class into an option mapper.  
 2. Map additional non-valid identifiers to specific methods.  In this case, convert -L to :list
