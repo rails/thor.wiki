@@ -2,13 +2,13 @@ There are a few things that you need to know about thor to get started. For exam
 
 ## File Names
 
-To create a thor task, the first thing you need is a `.thor` file. This file can contain any standard ruby code, including the functionality provided by thor. When the `thor` command line tool is run, it will look for `.thor` files and load them up, making your tasks available.
+To create a thor task, the first thing you need is a file ending with the `.thor` extension. This file can contain any standard ruby code, including the functionality provided by thor. When the `thor` command line tool is run, it will look for `.thor` files and load them up, making your tasks available.
 
 ## A Simple Example
 
 Create a file named `test.thor` and place the following code in it
 
-```
+``` ruby
 class Test < Thor
   desc "example", "an example task"
   def example
@@ -41,7 +41,7 @@ Last, the `example` method itself. Thor uses this method name as the actual task
 
 The following thor task defines one parameter on the task by adding a parameter to the method:
 
-```
+``` ruby
 class Test < Thor
   desc "example FILE", "an example task that does something with a file"
   def example(file)
@@ -73,7 +73,7 @@ Thor also lets you provide named options for a task. There are several methods o
 
 Put the following into your test.thor file:
 
-```
+``` ruby
 class Test < Thor
   desc "example FILE", "an example task"
   method_option :delete, :aliases => "-d", :desc => "Delete the file after parsing it"
