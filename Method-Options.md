@@ -1,4 +1,4 @@
-Thor allows you to specify options for it's tasks, using `method_options` to supply a hash of options, or `method_option` to provide more detail about an individual option
+Thor allows you to specify options for its tasks, using `method_options` to supply a hash of options, or `method_option` to provide more detail about an individual option
 
 ## Types for `method_options`
 
