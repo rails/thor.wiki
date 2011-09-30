@@ -2,12 +2,12 @@ Thor allows you to specify options for its tasks, using `method_options` to supp
 
 ## Available Options ##
 
-* `:aliases`:  A list of aliases for this option. Typically, you would use aliases to provide short versions of the option.
-* `:banner`:  The short description of the option, printed out in the usage description. By default, this is the upcase version of the flag (from=FROM).
-* `:default`:  The default value of this option if it is not provided. An option cannot be both :required and have a :default.
-* `:desc`: A description for the option. When printing out full usage for a command using cli help hello, this description will appear next to the option.
-* `:required`: Indicates that an option is required
-* `:type`:    `:string`, `:hash`, `:array`, `:numeric`, or `:boolean` (see below for more details)
+* `:aliases` —  A list of aliases for this option. Typically, you would use aliases to provide short versions of the option.
+* `:banner` — The short description of the option, printed out in the usage description. By default, this is the upcase version of the flag (from=FROM).
+* `:default` — The default value of this option if it is not provided. An option cannot be both :required and have a :default.
+* `:desc` — A description for the option. When printing out full usage for a command using cli help hello, this description will appear next to the option.
+* `:required` — Indicates that an option is required
+* `:type` — `:string`, `:hash`, `:array`, `:numeric`, or `:boolean` (see below for more details)
 
 
 
