@@ -1,4 +1,4 @@
-Thor comes with a invocation-dependency system as well, which allows a task to be invoked only once. For example:
+Thor comes with an invocation-dependency system as well, that allows a task to be invoked only once. For example:
 
 ``` ruby
 class Counter < Thor
