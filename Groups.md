@@ -50,7 +50,7 @@ class Counter < Thor::Group
 end
 ```
 
-The counter above expects one parameter and has the folling outputs:
+The counter above expects one parameter and has the following outputs:
 
 ``` ruby
 thor counter 5
