@@ -33,7 +33,7 @@ There are several parts of this task that can be examined to understand what is 
 
 First, the class name is used as the namespace for the task. Thor uses some standard ruby conventions to turn the class name into a namespace. If you change the class name to `FooBar`, for example, your task would now be listed as `foo_bar:example`. 
 
-Next, the `desc` method call is used to describe the task that we creating. There are two parameters to the desc method. The first parameter should state the name of the task (the method) and any parameters that are provided to the method. The second option should be a plain text description of what this task does. 
+Next, the `desc` method call is used to describe the task that we are creating. There are two parameters to the desc method. The first parameter should state the name of the task (the method) and any parameters that are provided to the method. The second option should be a plain text description of what this task does. 
 
 Last, the `example` method itself. Thor uses this method name as the actual task name. Therefore, when you rename the example method to `widget`, you end up with a task listing of `test:widget`.
 
