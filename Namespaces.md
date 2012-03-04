@@ -1,4 +1,13 @@
-By default, your Thor tasks are invoked using Ruby namespace. In the example above, tasks are invoked as:
+By default, your Thor tasks are invoked using Ruby namespace. This class has no namespace:
+
+
+``` ruby
+class App < Thor
+  # tasks
+end
+```
+
+Its tasks are invoked as:
 
 ```
 thor app:install name --force
