@@ -2,7 +2,7 @@ The Thor is very cool!
 
 The following is an example:
 
-<pre>
+```ruby
 class Example < Thor
   include Thor::Actions
   desc "init_example", " you can write some description"
@@ -24,4 +24,4 @@ class Example < Thor
     #TODO
   end
 
-</pre>
+```
