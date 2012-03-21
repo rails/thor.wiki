@@ -58,7 +58,7 @@ Run `thor help test:example` to see the help text for the test:example task and 
 Usage:
   thor test:example FILE
 
-an example task
+an example task that does something with a file
 ```
 
 This indicated the requirement of a FILE parameter for the task. 
