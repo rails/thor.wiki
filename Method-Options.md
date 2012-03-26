@@ -73,4 +73,6 @@ method_option :force, :type => :boolean, :aliases => "-f"
 
 You can supply as many aliases as you want.
 
+Note: Thor follows a convention of one-dash-one-letter options. Thus aliases like "-something" wont be parsed; use either "\\--something" or "-s" instead.
+
 NOTE: Type :optional available in Thor 0.9.0 was deprecated. Use `:string` or `:boolean` instead.
