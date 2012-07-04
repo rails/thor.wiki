@@ -50,8 +50,8 @@ as option, you can use `method_option` which uses a more declarative style:
 method_option :attributes, :type => :hash, :default => {}, :required => true
 ```
 
-All arguments can be set to nil (except required arguments), by suppling a no or
-skip variant. For example:
+All arguments can be set to nil (except required arguments), by suppling a no- or
+skip-variant. For example:
 
 ```
 thor app name --no-attributes
