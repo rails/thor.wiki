@@ -25,7 +25,7 @@ Thor allows you to specify options for its tasks, using `method_options` to supp
 method_option allows a default value to be given.  Example:
 
 ``` ruby
-method_option :value, :default => "some value"
+method_options :value, :default => "some value"
 #=> Creates a string option with a default value of "some value"
 ```
 
@@ -47,7 +47,7 @@ type is assumed to be string.  If you want a required hash with default values
 as option, you can use `method_option` which uses a more declarative style:
 
 ``` ruby
-method_option :attributes, :type => :hash, :default => {}, :required => true
+method_options :attributes, :type => :hash, :default => {}, :required => true
 ```
 
 All arguments can be set to nil (except required arguments), by suppling a no- or
@@ -68,7 +68,7 @@ method_options %w( force -f ) => :boolean
 Or:
 
 ``` ruby
-method_option :force, :type => :boolean, :aliases => "-f"
+method_options :force, :type => :boolean, :aliases => "-f"
 ```
 
 You can supply as many aliases as you want.
