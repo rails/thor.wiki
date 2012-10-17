@@ -13,7 +13,7 @@ On this page, you will find basic instructions on how to get started. Further in
 * [[Actions]] -
     Thor::Actions are helpers for your Thor tasks that make typical actions, like file system interaction or command line user dialogue, easier.
 * [[Namespaces]] -
-    You can define your Thor classes under Namespaces.
+    You can define your Thor classes under Namespaces
 * [[Making An Executable]] - 
     Run your Thor task directly, without the `thor` command.
 * [[Generators]] -
