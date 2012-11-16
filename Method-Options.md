@@ -32,13 +32,13 @@ method_option :value, :default => "some value"
 You can also specify the default as a value to the option name. Examples:
 
 ``` ruby
-method_options :force => false
+method_option :force => false
 #=> Creates a boolean option with default value false
 
-method_options :alias => "bar"
+method_option :alias => "bar"
 #=> Creates a string option with default value "bar"
 
-method_options :threshold => 3.0
+method_option :threshold => 3.0
 #=> Creates a numeric option with default value 3.0
 ```
 
