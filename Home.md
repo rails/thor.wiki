@@ -63,7 +63,7 @@ App.new.install("myname")
 1. Inherit from Thor to turn a class into an option mapper.  
 2. Map additional non-valid identifiers to specific methods.  In this case, convert -L to :list
 3. Describe the method immediately below.  The first parameter is the usage information, and the second parameter is the description.  
-4. Provide any additional options that will be available the instance method options.  
+4. Provide any additional method options.  
 
 ## Further Reading
 
