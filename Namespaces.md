@@ -3,7 +3,10 @@ By default, your Thor tasks are invoked using Ruby namespace. This class has no 
 
 ``` ruby
 class App < Thor
-  # tasks
+  def install
+    # task code
+  end
+  # other tasks
 end
 ```
 
@@ -18,7 +21,10 @@ However, you could namespace your class as:
 ``` ruby
 module Sinatra
   class App < Thor
-    # tasks
+    def install
+      # task code
+    end
+    # other tasks
   end
 end
 ```
@@ -35,7 +41,10 @@ If desired, you can change the namespace:
 module Sinatra
   class App < Thor
     namespace :myapp
-    # tasks
+    def install
+      # task code
+    end
+    # other tasks
   end
 end
 ```
