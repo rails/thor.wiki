@@ -28,10 +28,11 @@ Example:
 
 ``` ruby
 class App < Thor                                                 # [1]
-  map "-L" => :list                                              # [2]
+  package_name "App"                                             # [2]
+  map "-L" => :list                                              # [3]
   
-  desc "install APP_NAME", "install one of the available apps"   # [3]
-  method_options :force => :boolean, :alias => :string           # [4]
+  desc "install APP_NAME", "install one of the available apps"   # [4]
+  method_options :force => :boolean, :alias => :string           # [5]
   def install(name)
     user_alias = options[:alias]
     if options.force?
@@ -61,9 +62,10 @@ App.new.install("myname")
 ```
 
 1. Inherit from Thor to turn a class into an option mapper.  
-2. Map additional non-valid identifiers to specific methods.  In this case, convert -L to :list
-3. Describe the method immediately below.  The first parameter is the usage information, and the second parameter is the description.  
-4. Provide any additional method options.  
+2. Allows a Thor application to be named and be recognized on console/debug output. 
+3. Map additional non-valid identifiers to specific methods.  In this case, convert -L to :list
+4. Describe the method immediately below.  The first parameter is the usage information, and the second parameter is the description.  
+5. Provide any additional method options.  
 
 ## Further Reading
 
