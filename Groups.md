@@ -2,19 +2,23 @@ Thor has a special class called `Thor::Group`. All of the tasks defined in a `Th
 `Thor::Group` as:
 
 ``` ruby
-class Counter < Thor::Group
-  desc "Prints 1 2 3"
+require 'thor/group'
 
-  def one
-    puts 1
-  end
+module MyAwesomeGem
+  class MyCounter < Thor::Group
+    desc "Prints 1 2 3"
 
-  def two
-    puts 2
-  end
+    def one
+      puts 1
+    end
 
-  def three
-    puts 3
+    def two
+      puts 2
+    end
+
+    def three
+      puts 3
+    end
   end
 end
 ```
@@ -25,6 +29,62 @@ When invoked:
 thor counter
 # prints "1 2 3"
 ```
+
+---
+Note that in order to add the Thor::Group subclass to the commands list of your executable, you have to register it first.  
+Building on the executables explanation found in [[Making An Executable]], let's say that you have a file:  
+__myawesomegem/bin/command__ (-rwxr-xr-x)
+```ruby
+#!/usr/bin/env ruby
+require 'myawesomegem/command'
+MyAwesomeGem::MyCommand.start
+```
+
+And then, the file containing the actual command:  
+__myawesomegem/lib/command.rb__
+```ruby
+require "thor"
+module MyAwesomeGem
+  class MyCommand < Thor
+    desc "foo", "Prints foo"
+    def foo
+      puts "foo"
+    end
+  end
+end
+```
+
+To make `MyCounter` available as a subcommand, you need to call the [register method](http://rdoc.info/github/wycats/thor/master/Thor#register-class_method):
+__myawesomegem/lib/command.rb__
+```ruby
+require "thor"
+require "myawesomegem/mycounter_file"
+module MyAwesomeGem
+  class MyCommand < Thor
+    desc "foo", "Prints foo"
+    def foo
+      puts "foo"
+    end
+    
+    # register(class_name, subcommand_alias, usage_list_string, description_string)
+    register(MyAwesomeGem::MyCounter, "counter", "counter", "Prints some numbers in sequence")
+  end
+end
+```
+Now the class `MyCounter < Thor::Group` will appear as a sub-task within `mycommand` with the alias `counter`, usage:  
+```sh
+mycommand
+Commands:
+  mycommand counter    # Prints some numbers in sequence
+  mycommand foo        # Prints foo
+  mycommand bar        # .....
+
+mycommand counter
+#=> 1 2 3
+```
+
+
+---
 
 Note: when using `Thor::Group`, the description you provide (using the method `desc`) is for the entire class, as opposed to providing a description for each task.
 
