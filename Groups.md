@@ -54,7 +54,7 @@ module MyAwesomeGem
 end
 ```
 
-To make `MyCounter` available as a subcommand, you need to call the [register method](http://rdoc.info/github/wycats/thor/master/Thor#register-class_method):
+To make `MyCounter` available as a subcommand, you need to call the [register method](http://rdoc.info/github/wycats/thor/master/Thor#register-class_method):  
 __myawesomegem/lib/command.rb__
 ```ruby
 require "thor"
