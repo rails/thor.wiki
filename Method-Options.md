@@ -35,8 +35,8 @@ You can also specify the default as a value to the option name. Examples:
 method_option :force => false
 #=> Creates a boolean option with default value false
 
-method_option :alias => "bar"
-#=> Creates a string option with default value "bar"
+method_option :aliases => "bar"
+#=> Creates an alias 'bar'
 
 method_option :threshold => 3.0
 #=> Creates a numeric option with default value 3.0
