@@ -24,12 +24,18 @@ end
 
 When invoking the task one:
 
-```
+```bash
 thor counter:one
 ```
 
-The output is "1 2 3", which means that the three task was invoked only once.
+The output is 
+```bash
+1
+2
+3
+```
+which means that the `three` task was invoked only **once**.
 You can even invoke tasks from another class, so be sure to check the 
 [documentation](http://rdoc.info/github/wycats/thor) for the Thor class.
 
-Notice invocations do not share the same object. i.e, Thor will instantiate `Counter` once to invoke the task `one`, then, it instantiates another to invoke the task `two` and another for task `three`. This happens to allow options and arguments to be parsed again. For example, if `two` and `three` have different options and both of them were given to the command line, calling invoke makes them be parsed each time and used accordingly by each task.
+Notice invocations do not share the same object. i.e, Thor will instantiate `Counter` once to invoke the task `one`, then, it instantiates another to invoke the task `two` and another for task `three`. This allows options and arguments to be parsed again. For example, if `two` and `three` have different options and both of them were given to the command line, calling `invoke` enables them to be parsed each time and used accordingly by each task.
