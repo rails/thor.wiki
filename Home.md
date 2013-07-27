@@ -17,7 +17,7 @@ On this page, you will find basic instructions on how to get started. Further in
 * [[Making An Executable]] - 
     Run your Thor task directly, without the `thor` command.
 * [[Generators]] -
-    An example using Thor to define custom generators (ala Rails 3 generators).
+    An example using Thor to define custom generators (aka Rails 3 generators).
 
 ## Basic Usage
 
