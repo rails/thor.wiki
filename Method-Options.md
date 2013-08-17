@@ -9,7 +9,7 @@ Thor allows you to specify options for its tasks, using `method_options` to supp
 * `:desc` — A description for the option. When printing out full usage for a command using cli help hello, this description will appear next to the option.
 * `:required` — Indicates that an option is required
 * `:type` — `:string`, `:hash`, `:array`, `:numeric`, or `:boolean` (see below for more details)
-
+* `:enum` — A list of allowed values for this option.
 
 
 ## Types for `method_options`
