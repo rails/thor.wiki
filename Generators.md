@@ -1,5 +1,3 @@
-## Generators
-
 A great use for Thor is creating custom generators. Combining `Thor::Group`,
 `Thor::Actions` and ERB templates makes this very easy. Here is an example:
 
