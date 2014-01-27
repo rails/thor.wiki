@@ -49,7 +49,7 @@ module MyCli
         $stdout = STDERR
       end
 
-      # Proxy out exit code back to the injected kernel.
+      # Proxy our exit code back to the injected kernel.
       @kernel.exit(exit_code)
     end
   end
