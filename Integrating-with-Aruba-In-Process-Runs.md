@@ -1,0 +1,72 @@
+[Aruba](https://github.com/cucumber/aruba) is a cucumber library for writing BDD specs for command-line applications. By default it executes the given commands in a separate child process which is both slower, and does not provide the ability to easily stub or mock components. While BDD argues against significant stubbing and mocking, sometimes it is unavoidable if your Thor application depends on external services.
+
+Aruba outlines the process for [configuring your CLI app to handle dependency injection allowing same-process test runs](https://github.com/cucumber/aruba#testing-ruby-cli-programs-without-spawning-a-new-ruby-process) however it is not immediately obvious how to integrate this with Thor. The key is to put a wrapper between your binary and your `Thor` class like so:
+
+### bin/mycli
+
+```ruby
+#!/usr/bin/env ruby
+
+require 'mycli/runner'
+
+MyCli::Runner.new(ARGV.dup).execute!
+```
+
+### lib/mycli/runner.rb
+
+```ruby
+require 'mycli/app'
+
+module MyCli
+  class Runner
+    # Allow everything fun to be injected from the outside while defaulting to normal implementations.
+    def initialize(argv, stdin = STDIN, stdout = STDOUT, stderr = STDERR, kernel = Kernel)
+      @argv, @stdin, @stdout, @stderr, @kernel = argv, stdin, stdout, stderr, kernel
+    end
+
+    def execute!
+      exit_code = begin
+        # Thor accesses these streams directly rather than letting them be injected, so we replace them...
+        $stderr = @stderr
+        $stdin = @stdin
+        $stdout = @stdout
+
+        # Run our normal Thor app the way we know and love.
+        MyCli::App.start(@argv)
+
+        # Thor::Base#start does not have a return value, assume success if no exception is raised.
+        0
+      rescue Exception => e
+        # Proxy any exception that comes out of Thor itself back to stderr
+        $stderr.write(e.message + "\n")
+      
+        # Exit with a failure code.
+        1
+      ensure
+        # ...then we put them back.
+        $stderr = STDERR
+        $stdin = STDERR
+        $stdout = STDERR
+      end
+
+      # Proxy out exit code back to the injected kernel.
+      @kernel.exit(exit_code)
+    end
+  end
+end
+```
+
+### features/support/env.rb
+
+```ruby
+# ...
+
+require 'aruba/cucumber'
+require 'aruba/in_process'
+require 'mycli/runner'
+
+Aruba::InProcess.main_class = MyCli::Runner
+Aruba.process = Aruba::InProcess
+
+# ...
+```
