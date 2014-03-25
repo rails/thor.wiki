@@ -36,12 +36,6 @@ module MyCli
 
         # Thor::Base#start does not have a return value, assume success if no exception is raised.
         0
-      rescue Exception => e
-        # Proxy any exception that comes out of Thor itself back to stderr
-        $stderr.write(e.message + "\n")
-      
-        # Exit with a failure code.
-        1
       ensure
         # ...then we put them back.
         $stderr = STDERR
