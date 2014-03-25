@@ -45,8 +45,8 @@ module MyCli
       ensure
         # ...then we put them back.
         $stderr = STDERR
-        $stdin = STDERR
-        $stdout = STDERR
+        $stdin = STDIN
+        $stdout = STDOUT
       end
 
       # Proxy our exit code back to the injected kernel.
