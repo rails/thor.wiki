@@ -36,6 +36,12 @@ module MyCli
 
         # Thor::Base#start does not have a return value, assume success if no exception is raised.
         0
+      rescue StandardError => e
+        # The ruby interpreter would pipe this to STDERR and exit 1 in the case of an unhandled exception
+        b = e.backtrace
+        b.unshift("#{b.shift}: #{e.message} (#{e.class})")
+        @stderr.puts(b.map{|s| "\tfrom #{s}"}.join("\n"))
+        1
       ensure
         # ...then we put them back.
         $stderr = STDERR
