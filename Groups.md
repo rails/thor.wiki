@@ -26,7 +26,7 @@ end
 When invoked:
 
 ```
-thor counter
+thor my_awesome_gem:my_counter
 # prints "1 2 3"
 ```
 
