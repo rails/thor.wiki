@@ -1,6 +1,6 @@
 Thor has a special class called `Thor::Group`. All of the tasks defined in a `Thor::Group` are invoked together as a sequence, in the order that they were defined. The example from [[Invocations]] could be rewritten using
 `Thor::Group` as:
-
+__myawesomegem/lib/mycounter_file.rb__
 ``` ruby
 require 'thor/group'
 
@@ -33,13 +33,12 @@ thor my_awesome_gem:my_counter
 ---
 Note that in order to add the Thor::Group subclass to the commands list of your executable, you have to register it first.  
 Building on the executables explanation found in [[Making An Executable]], let's say that you have a file:  
-__myawesomegem/bin/command__ (-rwxr-xr-x)
+__myawesomegem/bin/command__
 ```ruby
 #!/usr/bin/env ruby
-require 'myawesomegem/command'
+require File.expand_path('lib/command', Dir.pwd)
 MyAwesomeGem::MyCommand.start
 ```
-
 And then, the file containing the actual command:  
 __myawesomegem/lib/command.rb__
 ```ruby
@@ -53,12 +52,17 @@ module MyAwesomeGem
   end
 end
 ```
-
+Test executable file:
+```shell
+cd myawesomegem
+chmod a+x bin/command # make permission
+bin/command foo
+```
 To make `MyCounter` available as a subcommand, you need to call the [register method](http://rdoc.info/github/wycats/thor/master/Thor#register-class_method):  
 __myawesomegem/lib/command.rb__
 ```ruby
 require "thor"
-require "myawesomegem/mycounter_file"
+require File.expand_path("lib/mycounter_file", Dir.pwd)
 module MyAwesomeGem
   class MyCommand < Thor
     desc "foo", "Prints foo"
@@ -73,13 +77,12 @@ end
 ```
 Now the class `MyCounter < Thor::Group` will appear as a sub-task within `mycommand` with the alias `counter`, usage:  
 ```sh
-mycommand
-Commands:
-  mycommand counter    # Prints some numbers in sequence
-  mycommand foo        # Prints foo
-  mycommand bar        # .....
+bin/command
+# Commands:
+#  command counter         # Prints numbers in sequence
+#  command foo             # Prints foo
 
-mycommand counter
+bin/command counter
 #=> 1 2 3
 ```
 
@@ -124,4 +127,4 @@ You can also give options to `Thor::Group`, but instead of using `method_option`
 and `method_options`, you should use `class_option` and `class_options`.
 Both argument and `class_options` methods are available to Thor class as well.
 
-`Thor::Group` is a great tool to create generators, since you can define several steps which are invoked in the order they are defined (`Thor::Group` is the tool used for generators in Rails 3.0).
+`Thor::Group` is a great tool to create generators, since you can define several steps which are invoked in the order they are defined (`Thor::Group` is the tool used for generators in Rails 4.x).
