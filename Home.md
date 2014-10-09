@@ -9,7 +9,7 @@ On this page, you will find basic instructions on how to get started. Further in
 * [[Invocations]] -
     Shows how you can have Thor tasks depend on other Thor tasks without accidentally invoking the same task more than once using Thor's invocation-dependency features.
 * [[Groups]] -
-    Thor::Groups are an easy way to run multiple tasks as a sequence.
+    Thor::Group is a easy way to run multiple tasks as a sequence.
 * [[Actions]] -
     Thor::Actions are helpers for your Thor tasks that make typical actions, like file system interaction or command line user dialogue, easier.
 * [[Namespaces]] -
