@@ -45,7 +45,15 @@ module MyCli
       rescue SystemExit => e
         e.status
       ensure
-        # ...then we put them back.
+        # TODO: reset your app here, free up resources, etc.
+        # Examples:
+        # MyApp.logger.flush
+        # MyApp.logger.close
+        # MyApp.logger = nil
+        #
+        # MyApp.reset_singleton_instance_variables
+
+        # ...then we put the streams back.
         $stderr = STDERR
         $stdin = STDIN
         $stdout = STDOUT
