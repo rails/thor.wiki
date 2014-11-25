@@ -2,7 +2,7 @@ There are a few things that you need to know about thor to get started. For exam
 
 ## File Names
 
-To create a thor task, the first thing you need is a file ending with the `.thor` extension. This file can contain any standard ruby code, including the functionality provided by thor. When the `thor` command line tool is run, it will look for `.thor` files and load them up, making your tasks available.
+To create a thor task, the first thing you need is a file ending with the `.thor` extension (a file named  `Thorfile` works as well). This file can contain any standard ruby code, including the functionality provided by thor. When the `thor` command line tool is run, it will look for `.thor` files and load them up, making your tasks available.
 
 ## A Simple Example
 
