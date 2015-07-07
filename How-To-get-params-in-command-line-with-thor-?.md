@@ -23,5 +23,6 @@ class Example < Thor
 
     #TODO
   end
+end
 
 ```
