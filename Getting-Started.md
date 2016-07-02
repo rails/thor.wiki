@@ -124,5 +124,3 @@ You can specify as many method options as you need, for a given task method. Jus
 ## Running With Scissors
 
 Though the examples here are simple and contrived, you should be able to get started with some real functionality for your thor tasks, now. Be sure to check the other wiki pages for documentation on the various options and capabilities of thor.
-
-For numerous examples of how people use thor, check out [thor Gists](https://gist.github.com/search?l=ruby&q=.thor). These are user shared scripts that come without any warranty.
