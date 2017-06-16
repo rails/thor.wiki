@@ -75,8 +75,8 @@ require 'aruba/cucumber'
 require 'aruba/in_process'
 require 'mycli/runner'
 
-Aruba::InProcess.main_class = MyCli::Runner
-Aruba.process = Aruba::InProcess
+Aruba::Processes::InProcess.main_class = MyCli::Runner
+Aruba.process = Aruba::Processes::InProcess
 
 # ...
 ```
