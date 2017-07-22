@@ -51,7 +51,6 @@ module MyAwesomeGem
     end
   end
 end
-MyAwesomeGem::MyCommand.start
 ```
 Test executable file:
 ```shell
