@@ -45,7 +45,7 @@ end
 ```
 
 The arguments that you set in your generator will automatically be passed in
-when `template` gets called. Be sure to read the [documentation](http://rdoc.info/rdoc/wycats/thor/blob/f939a3e8a854616784cac1dcff04ef4f3ee5f7ff/Thor/Actions.html) for more options.
+when `template` gets called. Be sure to read the [documentation](http://rdoc.info/rdoc/erikhuda/thor/blob/f939a3e8a854616784cac1dcff04ef4f3ee5f7ff/Thor/Actions.html) for more options.
 
 Running the generator with `thor newgem devise` will create two files: "devise/lib/devise.rb", and "devise/test/devise_test.rb". The user will then be asked (via a prompt by the `yes?` method) whether or not they would like to copy the MIT License. If you want to change the test framework, you can add the option: `thor newgem devise --test-framework=rspec`.
 
