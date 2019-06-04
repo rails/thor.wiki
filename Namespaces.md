@@ -56,3 +56,5 @@ And then your tasks should be invoked as:
 ```
 thor myapp:install
 ```
+
+Isn't thor awesome?!
