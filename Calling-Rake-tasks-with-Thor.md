@@ -10,8 +10,7 @@ class Default < Thor
   include Thor::RakeCompat
 
   RSpec::Core::RakeTask.new(:spec) do |t|
-    t.spec_opts = ['--options', './.rspec']
-    t.spec_files = FileList['spec/**/*_spec.rb']
+    t.rspec_opts = ['--options', './.rspec']
   end
 
   desc 'spec', 'Run RSpec tests'
