@@ -36,3 +36,51 @@ end
 
 App::CLI.start
 ```
+
+This is how the subcommands for the above code snippet works:
+
+When you invoke `test.rb` without any arguments or options
+```sh
+$ ./test.rb
+```
+Output:
+```
+Commands:
+  test.rb docs            # create and publish docs
+  test.rb help [COMMAND]  # Describe available commands or one specific command
+```
+When you invoke with the subcommand name option
+
+```sh
+$ ./test.rb docs
+```
+Output:
+```
+Commands:
+  test.rb docs create          # create docs
+  test.rb docs help [COMMAND]  # Describe subcommands or one specific subcommand
+  test.rb docs publish         # publish docs
+```
+
+When you invoke the help of subcommand
+```sh
+$ ./test.rb help docs
+```
+
+Output:
+```
+Commands:
+  test.rb docs create          # create docs
+  test.rb docs help [COMMAND]  # Describe subcommands or one specific subcommand
+  test.rb docs publish         # publish docs
+```
+
+```sh
+$ ./test.rb docs help create
+```
+
+Usage:
+  test.rb docs create
+
+create docs
+```
