@@ -1,4 +1,31 @@
-You can create subcommands using Thor's `subcommand` method
+You can create subcommands using Thor's `subcommand` method.
+
+## Simple Usage
+
+### myapp.rb
+```ruby
+require 'thor'
+require "sub"
+
+class MyApp < Thor
+  desc "parentcommand SUBCOMMAND", "Some Parent Command"
+  subcommand "sub", Sub
+end
+
+MyApp.start
+```
+
+### sub.rb
+```ruby
+class Sub < Thor
+  desc "command", "an example task"
+  def command
+    puts "I'm a thor task!"
+  end
+end
+```
+
+## Subcommands that work correctly with help
 
 ```ruby
 #!/usr/bin/env ruby
@@ -78,9 +105,12 @@ Commands:
 ```sh
 $ ./test.rb docs help create
 ```
-
+```
 Usage:
   test.rb docs create
 
 create docs
 ```
+## Reference
+- [Thor with subcommands that work correctly with help](https://gist.github.com/mattheworiordan/f3e84964bb699525a435)
+- [Using Thor subcommands](https://gist.github.com/flomotlik/1901055)
