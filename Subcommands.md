@@ -1,6 +1,9 @@
 You can create subcommands using Thor's `subcommand` method.
+The `subcommand` maps a given subcommand to another Thor subclass
+
 
 ## Simple Usage
+The simplest usage for a `subcommand` will be something like:
 
 ### myapp.rb
 ```ruby
