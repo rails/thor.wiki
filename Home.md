@@ -18,6 +18,8 @@ On this page, you will find basic instructions on how to get started. Further in
     Run your Thor task directly, without the `thor` command.
 * [[Generators]] -
     An example using Thor to define custom generators (aka Rails 3 generators).
+* [[Subcommands]] - 
+    Create git like subcommands using Thor's subcommand method
 
 ## Basic Usage
 
