@@ -49,12 +49,12 @@ module App
   class Docs < SubCommandBase
     desc "create", "create docs"
     def create
-      # pubish
+      # create
     end
 
     desc "publish", "publish docs"
     def publish
-      # pubish
+      # publish
     end
   end
 
