@@ -12,6 +12,7 @@ Thor allows you to specify options for its tasks, using `method_options` to supp
 * `:required` — Indicates that an option is required
 * `:type` — `:string`, `:hash`, `:array`, `:numeric`, or `:boolean` (see below for more details)
 * `:enum` — A list of allowed values for this option.
+* `:repeatable` - Allows the same option to be used multiple times.
 
 
 ## Types for `method_options`
@@ -78,3 +79,32 @@ You can supply as many aliases as you want.
 Note: Thor follows a convention of one-dash-one-letter options. Thus aliases like "-something" wont be parsed; use either "\\--something" or "-s" instead.
 
 NOTE: Type :optional available in Thor 0.9.0 was deprecated. Use `:string` or `:boolean` instead.
+
+## Repeatable Options
+
+Options with `repeatable: true` allow the user to use the same option multiple
+times, the given values are put together into an array, for example:
+
+``` ruby
+method_options :format, type: :string, repeatable: true
+```
+
+When called with:
+
+```
+thor app name --format html --format xml --format text
+```
+
+Would produce the following options hash:
+
+```ruby
+{ format: ["html", "xml", "text"] }
+```
+
+Please note that when `repeatable` is `true` the value will still be an array,
+even is the option was used only once:
+
+```
+thor app name --format html
+# => Will produce: { format: ["html"] }
+```
