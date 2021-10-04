@@ -98,4 +98,4 @@ class Tests < Thor
 end
 ```
 
-Be sure to check the [documentation](http://rdoc.info/github/erikhuda/thor) for the Thor class for more info.
+Be sure to check the [documentation](http://rdoc.info/github/rails/thor) for the Thor class for more info.
