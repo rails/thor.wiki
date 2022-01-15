@@ -1,8 +1,6 @@
 NOTE: a good part of the documentation here is outdated, see the website instead: http://whatisthor.com/
 
-Thor allows you to specify options for its tasks, using `method_options` (`options` as an alias) to supply a hash of options, or `method_option`(`option` as an alias) to provide more detail about an individual option. You can access these options via the `options` hash
-
-`
+Thor allows you to specify options for its tasks, using `method_options` (`options` as an alias) to supply a hash of options, or `method_option` (`option` as an alias) to provide more detail about an individual option. You can access these options via the `options` hash.
 
 ## Available Options ##
 
