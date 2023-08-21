@@ -72,5 +72,5 @@ App.new.install("myname")
 ## Further Reading
 
 Thor offers many scripting possibilities beyond these examples.  Be sure to read
-through the [documentation](http://www.rubydoc.info/github/erikhuda/thor) and [specs](http://github.com/wycats/thor/tree/master/spec/) to get a better understanding of the options available.
+through the [documentation](https://www.rubydoc.info/github/rails/thor) and [specs](http://github.com/rails/thor/tree/master/spec/) to get a better understanding of the options available.
 To see how users use Thor, you can [search Github](https://github.com/search?utf8=%E2%9C%93&q=%22require+thor%22+&type=Code) or [search Gisthub](https://gist.github.com/search?l=ruby&q=.thor) for 'require thor'. The code you find is user submitted content that has no warranty of correct usage of Thor.
